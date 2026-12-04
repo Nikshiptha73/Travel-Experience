@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Your Travel Plan</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eaf7ff;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        h1, h2, h3 {
+            color: #0077b6;
+        }
+
+        .place {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .emoji {
+            font-size: 45px;
+        }
+
+        .place-info {
+            flex: 1;
+        }
+
+        .place-info p {
+            color: #555;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+        }
+
+        button, .back {
+            display: inline-block;
+            padding: 13px 22px;
+            background: #0077b6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        button:hover, .back:hover {
+            background: #005f8a;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🌴 Your Travel Plan for {{ destination }}</h1>
+
+        <h2>Trip Details</h2>
+
+        <p><b>Destination:</b> {{ destination }}</p>
+
+        <p><b>People:</b> {{ people }}</p>
+
+        <p><b>Duration:</b> {{ days }} days</p>
+
+        <p><b>Package:</b> {{ package }}</p>
+
+        <p><b>Total Cost:</b> ₹{{ total_cost }}</p>
+
+    </div>
+
+
+    {% if not selected_view %}
+
+        <h2>📍 Choose Your Favourite Places</h2>
+
+        <p>
+            We found these attractions for your destination.
+            Select the places you would like to visit!
+        </p>
+
+        <form action="/select" method="POST">
+
+            <input type="hidden" name="destination"
+                   value="{{ destination }}">
+
+            <input type="hidden" name="people"
+                   value="{{ people }}">
+
+            <input type="hidden" name="days"
+                   value="{{ days }}">
+
+            <input type="hidden" name="package"
+                   value="{{ package }}">
+
+            <input type="hidden" name="total_cost"
+                   value="{{ total_cost }}">
+
+            {% for place in places %}
+
+                <div class="place">
+
+                    <div class="emoji">
+                        {{ place.emoji }}
+                    </div>
+
+                    <div class="place-info">
+
+                        <h3>{{ place.name }}</h3>
+
+                        <p>{{ place.description }}</p>
+
+                    </div>
+
+                    <input
+                        type="checkbox"
+                        name="selected_places"
+                        value="{{ place.name }}"
+                    >
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit">
+                Confirm My Places
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <div class="card">
+
+            <h2>🎉 Your Selected Attractions</h2>
+
+            {% if selected_places %}
+
+                {% for place in selected_places %}
+
+                    <div class="place">
+
+                        <div class="emoji">
+                            {{ place.emoji }}
+                        </div>
+
+                        <div class="place-info">
+
+                            <h3>{{ place.name }}</h3>
+
+                            <p>{{ place.description }}</p>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>You haven't selected any places yet.</p>
+
+            {% endif %}
+
+            <a href="/" class="back">
+                Plan Another Trip
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Travel Experience</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #dff6ff, #eaf7ff);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .container {
+            background-color: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #0077b6;
+            font-size: 32px;
+        }
+
+        p {
+            color: #555;
+            font-size: 18px;
+        }
+
+        input, select {
+            width: 85%;
+            padding: 14px;
+            margin: 12px;
+            border: 1px solid #aaa;
+            border-radius: 7px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #0077b6;
+        }
+
+        button {
+            padding: 14px 30px;
+            background-color: #0077b6;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 17px;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background-color: #005f8a;
+        }
+
+        .note {
+            font-size: 14px;
+            color: #777;
+            margin-top: 20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🌴 Travel Experience ✈️</h1>
+
+        <p>Plan your dream vacation!</p>
+
+        <form action="/" method="POST">
+
+            <!-- Destination -->
+
+            <input
+                type="text"
+                name="destination"
+                placeholder="Enter destination (Goa, Hyderabad, Bangalore)"
+                required
+            >
+
+            <br>
+
+            <!-- Number of People -->
+
+            <input
+                type="number"
+                name="people"
+                placeholder="Number of people"
+                min="1"
+                required
+            >
+
+            <br>
+
+            <!-- Number of Days -->
+
+            <input
+                type="number"
+                name="days"
+                placeholder="Number of days"
+                min="1"
+                required
+            >
+
+            <br>
+
+            <!-- Package Selection -->
+
+            <select name="package" required>
+
+                <option value="">Select your travel package</option>
+
+                <option value="Standard">
+                    Standard - ₹5,000 per person
+                </option>
+
+                <option value="Premium">
+                    Premium - ₹8,000 per person
+                </option>
+
+                <option value="Luxury">
+                    Luxury - ₹12,000 per person
+                </option>
+
+            </select>
+
+            <br>
+
+            <button type="submit">
+                Plan My Trip ✈️
+            </button>
+
+        </form>
+
+        <p class="note">
+            Discover attractions and choose your favourite places!
+        </p>
+
+    </div>
+
+</body>
+
+</html>
